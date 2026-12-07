@@ -13,6 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'mapa/css/app.css' %}?v={{ stylesheet_version }}">
 <link rel="stylesheet" href="{% static 'mapa/css/compact_lists.css' %}">
+<link rel="stylesheet" href="{% static 'mapa/css/credenciamentos.css' %}">
+<link rel="stylesheet" href="{% static 'mapa/css/fomento.css' %}">
 {% include "mapa/pwa_head.html" %}
 </head>
 <body>
@@ -36,6 +38,7 @@
   <div class="top-menu-group" data-top-menu-group="material"><button type="button" data-top-menu="material">Matérias-primas</button><div class="top-menu-dropdown" role="menu"></div></div>
   <div class="top-menu-group" data-top-menu-group="competence"><button type="button" data-top-menu="competence">Competências</button><div class="top-menu-dropdown" role="menu"></div></div>
   <div class="top-menu-group" data-top-menu-group="sector"><button type="button" data-top-menu="sector">Aplicações</button><div class="top-menu-dropdown" role="menu"></div></div>
+  <a href="/?pagina=fomento" id="top-menu-fomento">Possibilidades de Fomento</a>
   <button type="button" id="qr-open" aria-haspopup="dialog">Gerar QR Code</button>
   <a href="{% url 'sector_flow' %}">Explorar por setor</a>
 </nav>

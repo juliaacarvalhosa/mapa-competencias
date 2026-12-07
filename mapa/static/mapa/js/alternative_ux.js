@@ -48,12 +48,19 @@
     var meta = (data.cardMeta || {})[item.itemType+':'+item.key];
     return meta ? '<span class="result-change '+(meta.is_new?'result-change-new':'result-change-edited')+'">'+(meta.is_new?'Novo':'Editado')+'</span>' : '';
   }
+  function credBadges(item) {
+    if (item.type !== 'competencia') return '';
+    var cred = ((data.credenciamentos || {}).subdivisoes || {})[item.key] || {}, html = '';
+    if ((cred.embrapii || []).length) html += '<span class="cred-badge cred-badge-e" title="Credenciada pela Embrapii" aria-label="Credenciada pela Embrapii">Embrapii</span>';
+    if ((cred.anp || []).length) html += '<span class="cred-badge cred-badge-a" title="Credenciada pela ANP" aria-label="Credenciada pela ANP">ANP</span>';
+    return html ? '<span class="cred-badges cred-badges-inline">'+html+'</span>' : '';
+  }
   function mapCard(item, i) {
     var title=item.title.replace(/^\w+ · /,''), subline=item.type==='competencia'?(item.bullets.length+' capacidades'):item.type==='materia'?'Matéria-prima':'Setor de aplicação';
     var description=item.text||item.bullets.slice(0,2).join(' · ')||'Explore este caminho no mapa de competências.';
     var seed=String(item.key).split('').reduce(function(sum,ch){return sum+ch.charCodeAt(0);},0)%5;
     var globalIndex=index.indexOf(item);
-    return '<article class="map-card map-card-'+item.type+' cloud-size-'+seed+'"><a class="map-card-link" href="'+item.href+'" title="'+esc(description)+'"><span class="map-card-top"><span class="map-card-kind"><i></i>'+esc(item.label)+'</span><span class="map-card-code">'+esc(item.type==='competencia'?item.key:'↗')+'</span></span><h3>'+esc(title)+'</h3><span class="map-card-bottom"><span>'+esc(subline)+'</span><b aria-hidden="true">↗</b></span></a><div class="map-card-actions"><button type="button" data-feedback-index="'+globalIndex+'">Dar opinião</button><button type="button" data-edit-index="'+globalIndex+'">Editar</button></div></article>';
+    return '<article class="map-card map-card-'+item.type+' cloud-size-'+seed+'"><a class="map-card-link" href="'+item.href+'" title="'+esc(description)+'"><span class="map-card-top"><span class="map-card-kind"><i></i>'+esc(item.label)+'</span><span class="map-card-code">'+esc(item.type==='competencia'?item.key:'↗')+'</span></span>'+credBadges(item)+'<h3>'+esc(title)+'</h3><span class="map-card-bottom"><span>'+esc(subline)+'</span><b aria-hidden="true">↗</b></span></a><div class="map-card-actions"><button type="button" data-feedback-index="'+globalIndex+'">Dar opinião</button><button type="button" data-edit-index="'+globalIndex+'">Editar</button></div></article>';
   }
   function overviewCard(type,title,description,countValue,icon){return '<button class="category-card category-card-'+type+'" type="button" data-open-category="'+type+'"><span class="category-card-icon">'+icon+'</span><span class="category-card-title">'+title+'</span><span class="category-card-copy">'+description+'</span><span class="category-card-meta"><b>'+countValue+'</b> itens <i aria-hidden="true">↗</i></span></button>';}
   function render(query) {

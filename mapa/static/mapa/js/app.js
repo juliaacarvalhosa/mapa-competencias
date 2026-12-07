@@ -96,6 +96,12 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
     else if(state.view === 'rdcategory') renderRdCategory();
     else if(state.view === 'drill') renderDrill();
     else if(state.view === 'competencia') renderCompetenciaFull();
+    else if(state.view === 'fomento') renderFomento();
+    var fomentoLink = document.getElementById('top-menu-fomento');
+    if(fomentoLink){
+      if(state.view === 'fomento') fomentoLink.setAttribute('aria-current', 'page');
+      else fomentoLink.removeAttribute('aria-current');
+    }
     if(state.view === 'section' || state.view === 'competencia'){
       appEl.querySelectorAll('.sub-card-wrap, .competence-pair, .view-head + .competence-contacts').forEach(function(card, index){
         var contactsOnly = card.classList.contains('competence-contacts');
@@ -278,6 +284,9 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
 
   function renderCrumbs(){
     var parts = [];
+    if(state.view === 'fomento'){
+      parts.push('<span class="sep">/</span><span class="current">Possibilidades de Fomento</span>');
+    }
     if(state.view === 'section'){
       parts.push('<span class="sep">/</span>');
       parts.push('<span class="current">'+state.letter+'. '+LETTER_META[state.letter].label+'</span>');
@@ -548,12 +557,131 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
     return html;
   }
 
+  // ---------------- credenciamentos Embrapii / ANP ----------------
+  function credInfo(code){
+    var cred = (DATA.credenciamentos || {}).subdivisoes || {};
+    var item = cred[code] || {};
+    return { embrapii: item.embrapii || [], anp: item.anp || [] };
+  }
+  function credBadgesHtml(code){
+    var info = credInfo(code), html = '';
+    if(info.embrapii.length) html += '<span class="cred-badge cred-badge-e" title="Credenciada pela Embrapii" aria-label="Credenciada pela Embrapii">Embrapii</span>';
+    if(info.anp.length) html += '<span class="cred-badge cred-badge-a" title="Credenciada pela ANP" aria-label="Credenciada pela ANP">ANP</span>';
+    return html ? '<span class="cred-badges">'+html+'</span>' : '';
+  }
+  function credNoteHtml(code){
+    var info = credInfo(code), logos = (DATA.credenciamentos || {}).logos || {};
+    if(!info.embrapii.length && !info.anp.length) return '';
+    var names = [];
+    if(info.anp.length) names.push('ANP');
+    if(info.embrapii.length) names.push('Embrapii');
+    var html = '<aside class="cred-note" aria-label="Credenciamentos">';
+    html += '<p class="cred-note-title">Esta compet&ecirc;ncia &eacute; credenciada pela '+names.join(' e pela ')+'.</p>';
+    html += '<div class="cred-note-grid">';
+    if(info.embrapii.length){
+      html += '<div class="cred-note-item"><img class="cred-logo" src="'+escapeHtml(logos.embrapii || '')+'" alt="Embrapii">';
+      var byUnit = {}, unitOrder = [];
+      info.embrapii.forEach(function(e){
+        if(!byUnit[e.unidade]){ byUnit[e.unidade] = []; unitOrder.push(e.unidade); }
+        if(byUnit[e.unidade].indexOf(e.competencia) === -1) byUnit[e.unidade].push(e.competencia);
+      });
+      html += '<ul>'+unitOrder.map(function(unit){ return '<li><strong>'+escapeHtml(unit)+'</strong> &middot; '+escapeHtml(byUnit[unit].join(', '))+'</li>'; }).join('')+'</ul></div>';
+    }
+    if(info.anp.length){
+      html += '<div class="cred-note-item"><img class="cred-logo" src="'+escapeHtml(logos.anp || '')+'" alt="ANP">';
+      html += '<ul>'+info.anp.map(function(a){ return '<li><span class="cred-code">'+escapeHtml(a.codigo)+'</span> '+escapeHtml(a.descricao)+'</li>'; }).join('')+'</ul></div>';
+    }
+    html += '</div><p class="cred-note-foot">ANP: subtemas da Resolu&ccedil;&atilde;o ANP n&ordm; 918/2023 (Anexo I). Embrapii: &aacute;reas de compet&ecirc;ncia das unidades credenciadas.</p></aside>';
+    return html;
+  }
+
+  // ---------------- Possibilidades de Fomento ----------------
+  var FOMENTO_UNITS = [
+    { nome: 'Instituto SENAI de Inovação em Química Verde e Biossintéticos',
+      historico: 'Une o antigo SENAI ISI Química Verde e o SENAI ISI Biossintéticos e Fibras.',
+      areas: ['Tecnologias em Química Verde', 'Biologia Sintética', 'Fibras', 'Intensificação de Processos Químicos'],
+      siglas: ['QV', 'BS', 'FIB', 'IPQ'],
+      url: 'https://embrapii.org.br/unidades/inovaco-em-biossinteticos-fibras-e-intensificaco-de-processos-quimicos-senai-isi-biossinteticos/' }
+  ];
+  function fomentoCompetenceLinks(filter){
+    var cred = (DATA.credenciamentos || {}).subdivisoes || {};
+    var codes = Object.keys(cred).filter(function(code){
+      return DATA.competencias[code[0]] && DATA.competencias[code[0]].subdivisions[code] && filter(cred[code]);
+    }).sort(function(a, b){ return a[0] === b[0] ? Number(a.slice(1)) - Number(b.slice(1)) : (a < b ? -1 : 1); });
+    if(!codes.length) return '<p class="plain-p">Nenhuma competência associada até o momento.</p>';
+    return '<ul class="fomento-chips">'+codes.map(function(code){
+      return '<li><a href="?competencia='+encodeURIComponent(code)+'"><span class="sub-code">'+escapeHtml(code)+'</span> '+escapeHtml(subTitleByCode(code))+'</a></li>';
+    }).join('')+'</ul>';
+  }
+  function renderFomento(){
+    var logos = (DATA.credenciamentos || {}).logos || {};
+    var steps = [
+      ['A empresa negocia o projeto diretamente com a Unidade Embrapii.', 'Sem intermediários: escopo, prazo e orçamento são definidos com quem vai executar.'],
+      ['Aprovação e contratação direta entre empresa e Unidade Embrapii.', 'O contrato é assinado entre as partes, sem etapa de seleção externa.'],
+      ['Fluxo contínuo.', 'O projeto pode começar a qualquer momento, sem esperar um edital.'],
+      ['Os recursos já estão disponíveis nas Unidades Embrapii.', 'A parcela não reembolsável é repassada à unidade credenciada.']
+    ];
+    var reasons = ['Agilidade na contratação', 'Alinhamento com os desafios da indústria', 'Expertise da unidade na área de competência credenciada', 'Altos índices de satisfação dos clientes', 'Equipe especializada e altamente motivada'];
+    var html = '';
+    html += '<div class="view-head">';
+    html += '<button class="back-link" data-nav="home">&larr; Voltar ao início</button>';
+    html += '<span class="panel-eyebrow">Fomento à inovação</span>';
+    html += '<h2>Possibilidades de Fomento</h2>';
+    html += '<p>Projetos de pesquisa, desenvolvimento e inovação com o Centro de Tecnologia podem contar com recursos n&atilde;o reembols&aacute;veis. Conhe&ccedil;a os dois principais caminhos: a <strong>Embrapii</strong> e a <strong>Cl&aacute;usula de PD&amp;I da ANP</strong>.</p>';
+    html += '</div>';
+
+    // Embrapii
+    html += '<section class="fomento-section" aria-labelledby="fomento-embrapii">';
+    html += '<header class="fomento-head"><img src="'+escapeHtml(logos.embrapii || '')+'" alt="Embrapii" class="fomento-logo"><h3 id="fomento-embrapii">O que &eacute; a Embrapii</h3></header>';
+    html += '<p class="fomento-lead">A Empresa Brasileira de Pesquisa e Inova&ccedil;&atilde;o Industrial (Embrapii) &eacute; uma institui&ccedil;&atilde;o privada, sem fins lucrativos, que fomenta a inova&ccedil;&atilde;o na ind&uacute;stria por meio de parcerias com institui&ccedil;&otilde;es de pesquisa p&uacute;blicas e privadas. &Eacute; uma organiza&ccedil;&atilde;o social com contrato de gest&atilde;o com o Governo Federal, por meio dos Minist&eacute;rios da Ci&ecirc;ncia, Tecnologia e Inova&ccedil;&atilde;o; do Desenvolvimento, Ind&uacute;stria, Com&eacute;rcio e Servi&ccedil;os; da Sa&uacute;de; e da Educa&ccedil;&atilde;o.</p>';
+    html += '<p class="fomento-lead">Em um projeto Embrapii, a empresa costuma aportar ao menos 1/3 do valor. O restante &eacute; coberto pela Embrapii, com recursos n&atilde;o reembols&aacute;veis, e pela pr&oacute;pria Unidade Embrapii.</p>';
+    html += '<h4 class="fomento-subtitle">Como funciona a contrata&ccedil;&atilde;o</h4><ol class="fomento-steps">';
+    steps.forEach(function(step, i){
+      html += '<li><span class="fomento-step-num">'+String(i + 1).padStart(2, '0')+'</span><div><strong>'+escapeHtml(step[0])+'</strong><p>'+escapeHtml(step[1])+'</p></div></li>';
+    });
+    html += '</ol>';
+    html += '<h4 class="fomento-subtitle">Por que contratar pela Embrapii</h4><ul class="fomento-reasons">';
+    reasons.forEach(function(r){ html += '<li>'+escapeHtml(r)+'</li>'; });
+    html += '</ul>';
+    html += '<h4 class="fomento-subtitle">'+(FOMENTO_UNITS.length > 1 ? 'Nossas Unidades Embrapii' : 'Nossa Unidade Embrapii')+'</h4><div class="fomento-units">';
+    FOMENTO_UNITS.forEach(function(unit){
+      html += '<article class="fomento-unit"><span class="cred-badge cred-badge-e">Embrapii</span><h5>'+escapeHtml(unit.nome)+'</h5>';
+      if(unit.historico) html += '<p class="fomento-unit-history">'+escapeHtml(unit.historico)+'</p>';
+      html += '<p class="fomento-unit-label">&Aacute;reas de compet&ecirc;ncia credenciadas</p>';
+      html += '<ul class="fomento-areas">'+unit.areas.map(function(a){ return '<li>'+escapeHtml(a)+'</li>'; }).join('')+'</ul>';
+      html += '<p class="fomento-unit-label">Compet&ecirc;ncias do mapa nestas &aacute;reas</p>';
+      html += fomentoCompetenceLinks(function(c){ return (c.embrapii || []).some(function(e){ return unit.siglas.indexOf(e.sigla) !== -1; }); });
+      if(unit.url) html += '<a class="fomento-ext" href="'+escapeHtml(unit.url)+'" target="_blank" rel="noopener">Ver a unidade no site da Embrapii &#8599;</a>';
+      html += '</article>';
+    });
+    html += '</div></section>';
+
+    // ANP
+    html += '<section class="fomento-section" aria-labelledby="fomento-anp">';
+    html += '<header class="fomento-head"><img src="'+escapeHtml(logos.anp || '')+'" alt="ANP" class="fomento-logo"><h3 id="fomento-anp">Cl&aacute;usula de PD&amp;I da ANP</h3></header>';
+    html += '<p class="fomento-lead">Os contratos de explora&ccedil;&atilde;o e produ&ccedil;&atilde;o de petr&oacute;leo e g&aacute;s natural t&ecirc;m uma cl&aacute;usula que obriga as empresas a investir parte da receita de campos de grande produ&ccedil;&atilde;o em pesquisa, desenvolvimento e inova&ccedil;&atilde;o. Esses recursos podem financiar projetos executados por institui&ccedil;&otilde;es credenciadas pela ANP, enquadrados nas &aacute;reas, temas e subtemas do Anexo I da Resolu&ccedil;&atilde;o ANP n&ordm; 918/2023.</p>';
+    html += '<h4 class="fomento-subtitle">Compet&ecirc;ncias do mapa enquadradas em temas da ANP</h4>';
+    html += fomentoCompetenceLinks(function(c){ return (c.anp || []).length > 0; });
+    html += '</section>';
+
+    html += '<div class="fomento-cta"><div><h3>Quer estruturar um projeto?</h3><p>Fale com a Ger&ecirc;ncia e os Pesquisadores-Chefes para avaliar o melhor caminho de fomento para o seu desafio.</p></div>';
+    html += '<button type="button" class="btn btn-primary" id="btnFomentoContato">Fale conosco</button></div>';
+    html += '<p class="fomento-note">Rela&ccedil;&atilde;o preliminar de compet&ecirc;ncias por credenciamento, em valida&ccedil;&atilde;o com as coordena&ccedil;&otilde;es.</p>';
+
+    appEl.innerHTML = html;
+    appEl.querySelector('[data-nav="home"]').addEventListener('click', function(){ window.location.assign('/'); });
+    document.getElementById('btnFomentoContato').addEventListener('click', function(){
+      var lead = document.getElementById('lead-contact-button');
+      if(lead) lead.click();
+    });
+  }
+
   function subCardHtml(letter, code, sub){
     var dots = sub.teams.slice(0,5).map(function(t){
       return '<span class="team-dot" style="background:'+(TEAM_COLOR[t]||'#999')+'" title="'+t+'"></span>';
     }).join('');
     return '<div class="sub-card-wrap"><button class="sub-card" data-letter="'+letter+'" data-code="'+code+'">' +
-      '<span class="sub-code">'+code+'</span>' +
+      '<span class="sub-code">'+code+'</span>' + credBadgesHtml(code) +
       '<span class="sub-title">'+sub.title+'</span>' + changeBadge('competencia', code) +
       '<span class="sub-foot">'+dots+'<span class="sub-count">'+sub.bullets.length+' competências</span></span>' +
       '<span class="sub-action">Abrir detalhes <span aria-hidden="true">&rarr;</span></span></button><div class="card-actions"><button type="button" class="sub-feedback" data-card-feedback="'+code+'">Dar opini&atilde;o</button><button type="button" class="card-edit-button" data-edit-type="competencia" data-edit-key="'+code+'">Editar</button></div>'+
@@ -1227,6 +1355,7 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
     html += '<span class="panel-eyebrow">Competência &middot; Eixo '+letter+' — '+LETTER_META[letter].label+'</span>';
     html += '<h2>'+code+'. '+sub.title+'</h2>';
     html += '</div>';
+    html += credNoteHtml(code);
     html += '<div class="section-block"><h4>Competências relacionadas</h4>';
     html += '<p class="competence-note">Cada card reúne uma competência relacionada e sua descrição.</p>';
     if(code === 'B3' && relatedA3Cards){
@@ -1326,7 +1455,10 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
 
   var params = new URLSearchParams(window.location.search);
   var requestedCode = params.get('competencia');
-  if(requestedCode && DATA.competencias[requestedCode[0]] && DATA.competencias[requestedCode[0]].subdivisions[requestedCode]){
+  if(params.get('pagina') === 'fomento'){
+    state.view = 'fomento';
+    document.title = 'Possibilidades de Fomento | Firjan SENAI';
+  } else if(requestedCode && DATA.competencias[requestedCode[0]] && DATA.competencias[requestedCode[0]].subdivisions[requestedCode]){
     state.view = 'competencia'; state.letter = requestedCode[0]; state.code = requestedCode;
     document.title = requestedCode+' — '+subTitleByCode(requestedCode)+' | Firjan SENAI';
   } else if(AREA_LETTERS.indexOf(params.get('eixo')) !== -1){

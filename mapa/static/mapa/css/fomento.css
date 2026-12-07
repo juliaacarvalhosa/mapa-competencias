@@ -1,0 +1,45 @@
+/* Página "Possibilidades de Fomento" (/?pagina=fomento). */
+#top-menu-fomento[aria-current="page"]{color:var(--firjan-blue,#164194);box-shadow:inset 0 -3px 0 var(--firjan-orange,#E84910)}
+
+.fomento-section{margin:0 0 28px;padding:24px 26px;border:1px solid #e3e9f3;border-radius:16px;background:#fff}
+.fomento-head{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.fomento-head h3{margin:0;color:#0b1b3a;font-size:22px;font-weight:800;letter-spacing:-.01em}
+.fomento-logo{width:120px;height:48px;object-fit:contain;object-position:left center;flex:0 0 auto}
+.fomento-lead{max-width:78ch;margin:0 0 12px;color:#3e4c63;font-size:15px;line-height:1.65}
+.fomento-subtitle{margin:24px 0 12px;color:#164194;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+
+.fomento-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.fomento-steps li{display:flex;gap:12px;padding:16px;border-radius:12px;background:#f5f8fe;border:1px solid #e3e9f3}
+.fomento-step-num{flex:0 0 auto;color:#E84910;font:800 22px/1 Inter,system-ui,sans-serif}
+.fomento-steps strong{display:block;color:#0b1b3a;font-size:14px;line-height:1.4}
+.fomento-steps p{margin:6px 0 0;color:#5b6b85;font-size:12.5px;line-height:1.5}
+
+.fomento-reasons{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.fomento-reasons li{padding:8px 14px;border-radius:999px;background:#eef4fd;color:#164194;font-size:13px;font-weight:600}
+
+.fomento-units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.fomento-unit{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:18px;border:1px solid #e3e9f3;border-left:4px solid #0a7f8c;border-radius:12px;background:#fbfdff}
+.fomento-unit h5{margin:4px 0 0;color:#0b1b3a;font-size:17px;font-weight:800}
+.fomento-unit-area{margin:0;color:#3e4c63;font-size:13.5px}
+.fomento-unit-label{margin:10px 0 2px;color:#5b6b85;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.fomento-ext{margin-top:10px;color:#164194;font-size:13px;font-weight:700;text-decoration:none}
+.fomento-ext:hover{text-decoration:underline}
+
+.fomento-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.fomento-chips a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #e3e9f3;border-radius:999px;background:#fff;color:#0b1b3a;font-size:12.5px;text-decoration:none;transition:border-color .16s,box-shadow .16s,transform .16s}
+.fomento-chips a:hover{border-color:#164194;box-shadow:0 4px 12px rgba(22,65,148,.12);transform:translateY(-1px)}
+.fomento-chips .sub-code{padding:1px 6px;border-radius:5px;background:#eef4fd;font-size:11px}
+
+.fomento-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:0 0 12px;padding:22px 26px;border-radius:16px;background:#164194;color:#fff}
+.fomento-cta h3{margin:0 0 4px;color:#fff;font-size:20px;font-weight:800}
+.fomento-cta p{margin:0;color:#dfe7f7;font-size:14px}
+.fomento-cta .btn-primary{background:#E84910;border-color:#E84910;color:#fff}
+.fomento-note{color:#5b6b85;font-size:12px}
+
+@media (max-width:600px){
+  .fomento-section{padding:18px 16px}
+  .fomento-head{flex-direction:column;align-items:flex-start;gap:8px}
+}
+.fomento-unit-history{margin:0;color:#5b6b85;font-size:13px}
+.fomento-areas{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px;padding:0;list-style:none}
+.fomento-areas li{padding:5px 11px;border-radius:999px;background:#e6f3f4;color:#0a6570;font-size:12.5px;font-weight:700}

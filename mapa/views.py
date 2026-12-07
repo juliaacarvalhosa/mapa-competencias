@@ -6,6 +6,7 @@ from django.conf import settings
 from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.templatetags.static import static
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .models import Feedback, MapCard
@@ -20,9 +21,23 @@ def feedback_payload():
     return items
 
 
+CRED_LOGOS = {'embrapii': 'mapa/img/embrapii.png', 'anp': 'mapa/img/anp.png'}
+
+
+def load_credentials():
+    """Embrapii/ANP labels per subdivision code, plus the logo URLs used by the front end."""
+    path = settings.BASE_DIR / 'data' / 'credenciamentos.json'
+    subdivisions = {}
+    if path.exists():
+        with path.open(encoding='utf-8') as source:
+            subdivisions = json.load(source).get('subdivisoes', {})
+    return {'subdivisoes': subdivisions, 'logos': {key: static(value) for key, value in CRED_LOGOS.items()}}
+
+
 def load_pilot_data():
     with (settings.BASE_DIR / 'data' / 'pilot_map.json').open(encoding='utf-8') as source:
         data = json.load(source)
+    data['credenciamentos'] = load_credentials()
     data['cardMeta'] = {}
     data['contacts'] = {}
     for card in MapCard.objects.all():

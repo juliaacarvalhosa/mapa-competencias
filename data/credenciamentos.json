@@ -1,0 +1,541 @@
+{
+  "_sobre": "Rótulos preliminares de credenciamento por subdivisão. Embrapii: só aderência alta/média. ANP: Resolução ANP 918/2023, Anexo I (Área.Tema.Subtema). Gerado a partir de rotulos-competencias/competencias_rotuladas.json. Unidades ISI Química Verde e ISI Biossintéticos e Fibras unificadas como \"SENAI ISI Química Verde e Biossintéticos\".",
+  "subdivisoes": {
+    "A1": {
+      "embrapii": [
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "alta"
+        },
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "IV.IV.2",
+          "descricao": "Biocombustíveis Avançados · Matérias-Primas - Caracterização e Pré-tratamento"
+        },
+        {
+          "codigo": "IV.IV.3",
+          "descricao": "Biocombustíveis Avançados · Conversão de Materiais Lignocelulósicos"
+        },
+        {
+          "codigo": "IV.III.3",
+          "descricao": "Outras Fontes de Biomassa · Outros Processamentos de Biomassa"
+        }
+      ]
+    },
+    "A2": {
+      "embrapii": [
+        {
+          "sigla": "IPQ",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Intensificação de Processos Químicos",
+          "aderencia": "alta"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "I.II.16",
+          "descricao": "Produção · Captura e Estocagem de CO2"
+        },
+        {
+          "codigo": "III.I.4",
+          "descricao": "Refino · Otimização e Confiabilidade de Equipamentos, Processos e Sistemas"
+        }
+      ]
+    },
+    "A3": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "alta"
+        },
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "IV.IV.1",
+          "descricao": "Biocombustíveis Avançados · Processos de Produção"
+        },
+        {
+          "codigo": "IV.IV.7",
+          "descricao": "Biocombustíveis Avançados · Produção de Enzimas"
+        },
+        {
+          "codigo": "IV.I.10",
+          "descricao": "Biodiesel · Produção de Leveduras e Algas"
+        },
+        {
+          "codigo": "I.III.1",
+          "descricao": "Recuperação Avançada · Recuperação Melhorada de Petróleo"
+        },
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        }
+      ]
+    },
+    "A4": {
+      "embrapii": [
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "alta"
+        },
+        {
+          "sigla": "IPQ",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Intensificação de Processos Químicos",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "I.II.16",
+          "descricao": "Produção · Captura e Estocagem de CO2"
+        },
+        {
+          "codigo": "II.I.4",
+          "descricao": "Gás Natural · Transformação Química de Gás Natural"
+        },
+        {
+          "codigo": "IV.III.1",
+          "descricao": "Outras Fontes de Biomassa · Gaseificação de Biomassa"
+        },
+        {
+          "codigo": "IV.III.3",
+          "descricao": "Outras Fontes de Biomassa · Outros Processamentos de Biomassa"
+        },
+        {
+          "codigo": "III.I.1",
+          "descricao": "Refino · Processamento de Petróleo"
+        },
+        {
+          "codigo": "IV.V.1",
+          "descricao": "Bioquerosene · Produção de Bioquerosene"
+        },
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        }
+      ]
+    },
+    "A5": {
+      "embrapii": [
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "media"
+        },
+        {
+          "sigla": "IPQ",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Intensificação de Processos Químicos",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "V.I.1",
+          "descricao": "Hidrogênio · Processos de Produção de Hidrogênio"
+        },
+        {
+          "codigo": "V.I.2",
+          "descricao": "Hidrogênio · Célula Combustível"
+        },
+        {
+          "codigo": "VI.I.5",
+          "descricao": "Materiais · Tecnologia de Materiais"
+        }
+      ]
+    },
+    "A6": {
+      "embrapii": [
+        {
+          "sigla": "IPQ",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Intensificação de Processos Químicos",
+          "aderencia": "media"
+        },
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "IV.IV.1",
+          "descricao": "Biocombustíveis Avançados · Processos de Produção"
+        },
+        {
+          "codigo": "I.IV.6",
+          "descricao": "Engenharia de Poço · Processamento Primário de Fluidos"
+        },
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        }
+      ]
+    },
+    "A7": {
+      "embrapii": [
+        {
+          "sigla": "IPQ",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Intensificação de Processos Químicos",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "I.II.14",
+          "descricao": "Produção · Caracterização e Processamento de Fluidos Produzidos"
+        },
+        {
+          "codigo": "I.II.15",
+          "descricao": "Produção · Gerenciamento de Água Produzida"
+        },
+        {
+          "codigo": "III.I.3",
+          "descricao": "Refino · Desenvolvimento de Produtos de Maior Valor Agregado"
+        },
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        }
+      ]
+    },
+    "A8": {
+      "embrapii": [
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "alta"
+        },
+        {
+          "sigla": "IPQ",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Intensificação de Processos Químicos",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "III.I.2",
+          "descricao": "Refino · Sistemas Catalíticos"
+        },
+        {
+          "codigo": "III.III.2",
+          "descricao": "Petroquímica · Sistemas Catalíticos"
+        },
+        {
+          "codigo": "IV.IV.6",
+          "descricao": "Biocombustíveis Avançados · Sistemas Catalíticos"
+        },
+        {
+          "codigo": "V.I.5",
+          "descricao": "Hidrogênio · Sistemas Catalíticos"
+        }
+      ]
+    },
+    "A9": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "alta"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "IV.IV.7",
+          "descricao": "Biocombustíveis Avançados · Produção de Enzimas"
+        },
+        {
+          "codigo": "IV.I.10",
+          "descricao": "Biodiesel · Produção de Leveduras e Algas"
+        }
+      ]
+    },
+    "A10": {
+      "embrapii": [
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "I.II.14",
+          "descricao": "Produção · Caracterização e Processamento de Fluidos Produzidos"
+        },
+        {
+          "codigo": "VI.IV.2",
+          "descricao": "Conformidade · Metodologias e Sistemas de Controle da Qualidade"
+        }
+      ]
+    },
+    "A11": {
+      "embrapii": [
+        {
+          "sigla": "IPQ",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Intensificação de Processos Químicos",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "VI.IV.1",
+          "descricao": "Conformidade · Automação, Controle, Instrumentação e Metrologia"
+        },
+        {
+          "codigo": "III.I.4",
+          "descricao": "Refino · Otimização e Confiabilidade de Equipamentos, Processos e Sistemas"
+        },
+        {
+          "codigo": "IV.IV.5",
+          "descricao": "Biocombustíveis Avançados · Avaliação da Sustentabilidade"
+        },
+        {
+          "codigo": "VI.II.8",
+          "descricao": "Segurança e Meio Ambiente · Avaliação e Gerenciamento de Riscos"
+        }
+      ]
+    },
+    "B2": {
+      "embrapii": [],
+      "anp": [
+        {
+          "codigo": "VI.II.6",
+          "descricao": "Segurança e Meio Ambiente · Monitoramento de Áreas Impactadas"
+        }
+      ]
+    },
+    "B3": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "VI.II.3",
+          "descricao": "Segurança e Meio Ambiente · Remediação e Recuperação de Áreas Contaminadas e Impactadas"
+        }
+      ]
+    },
+    "B4": {
+      "embrapii": [],
+      "anp": [
+        {
+          "codigo": "VI.II.3",
+          "descricao": "Segurança e Meio Ambiente · Remediação e Recuperação de Áreas Contaminadas e Impactadas"
+        }
+      ]
+    },
+    "C4": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "media"
+        }
+      ],
+      "anp": []
+    },
+    "D1": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "alta"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "IV.IV.1",
+          "descricao": "Biocombustíveis Avançados · Processos de Produção"
+        },
+        {
+          "codigo": "IV.II.1",
+          "descricao": "Bioetanol · Produção de Bioetanol"
+        },
+        {
+          "codigo": "IV.I.10",
+          "descricao": "Biodiesel · Produção de Leveduras e Algas"
+        }
+      ]
+    },
+    "D2": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "alta"
+        },
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "IV.IV.7",
+          "descricao": "Biocombustíveis Avançados · Produção de Enzimas"
+        },
+        {
+          "codigo": "IV.IV.6",
+          "descricao": "Biocombustíveis Avançados · Sistemas Catalíticos"
+        }
+      ]
+    },
+    "D3": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "alta"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "IV.IV.7",
+          "descricao": "Biocombustíveis Avançados · Produção de Enzimas"
+        },
+        {
+          "codigo": "IV.I.10",
+          "descricao": "Biodiesel · Produção de Leveduras e Algas"
+        }
+      ]
+    },
+    "D4": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "media"
+        }
+      ],
+      "anp": []
+    },
+    "D5": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "VI.II.3",
+          "descricao": "Segurança e Meio Ambiente · Remediação e Recuperação de Áreas Contaminadas e Impactadas"
+        },
+        {
+          "codigo": "I.III.1",
+          "descricao": "Recuperação Avançada · Recuperação Melhorada de Petróleo"
+        },
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        }
+      ]
+    },
+    "E1": {
+      "embrapii": [
+        {
+          "sigla": "QV",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Tecnologias em Química Verde",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        },
+        {
+          "codigo": "I.II.15",
+          "descricao": "Produção · Gerenciamento de Água Produzida"
+        }
+      ]
+    },
+    "E2": {
+      "embrapii": [],
+      "anp": [
+        {
+          "codigo": "I.II.15",
+          "descricao": "Produção · Gerenciamento de Água Produzida"
+        },
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        }
+      ]
+    },
+    "E3": {
+      "embrapii": [
+        {
+          "sigla": "BS",
+          "unidade": "SENAI ISI Química Verde e Biossintéticos",
+          "competencia": "Biologia Sintética",
+          "aderencia": "media"
+        }
+      ],
+      "anp": [
+        {
+          "codigo": "VI.II.3",
+          "descricao": "Segurança e Meio Ambiente · Remediação e Recuperação de Áreas Contaminadas e Impactadas"
+        }
+      ]
+    },
+    "E4": {
+      "embrapii": [],
+      "anp": [
+        {
+          "codigo": "VI.II.1",
+          "descricao": "Segurança e Meio Ambiente · Minimização de Resíduos - Redução, Reutilização e Reciclagem"
+        },
+        {
+          "codigo": "VI.II.4",
+          "descricao": "Segurança e Meio Ambiente · Gerenciamento de Águas, Efluentes e Emissões de Poluentes Regulamentados"
+        }
+      ]
+    }
+  }
+}

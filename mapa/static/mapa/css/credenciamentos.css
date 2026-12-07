@@ -1,0 +1,20 @@
+/* Selos de credenciamento (Embrapii / ANP) e nota da página da competência. */
+.sub-card{position:relative}
+.cred-badges{position:absolute;top:12px;right:12px;display:inline-flex;gap:4px}
+.cred-badges-inline{position:static;display:flex;flex-wrap:wrap;margin-top:8px}
+.cred-badge{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;font:700 10px/1 Inter,system-ui,sans-serif;color:#fff;letter-spacing:.02em;white-space:nowrap;cursor:help}
+.cred-badge-e{background:#0a7f8c}
+.cred-badge-a{background:#00553a}
+
+.cred-note{margin:0 0 22px;padding:16px 18px;border:1px solid #e3e9f3;border-left:4px solid #164194;border-radius:12px;background:#f5f8fe}
+.cred-note-title{margin:0 0 12px;color:#0b1b3a;font-size:15px;font-weight:700}
+.cred-note-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.cred-note-item{display:flex;align-items:flex-start;gap:12px}
+.cred-logo{flex:0 0 auto;width:110px;height:44px;object-fit:contain;object-position:left center}
+.cred-note-item ul{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.5;color:#3e4c63}
+.cred-note-item li+li{margin-top:3px}
+.cred-code{display:inline-block;min-width:54px;padding:0 5px;margin-right:4px;border-radius:4px;background:#e6efe9;color:#00553a;font:700 11px "JetBrains Mono",monospace;text-align:center}
+.cred-note-foot{margin:12px 0 0;color:#5b6b85;font-size:11px}
+@media (max-width:600px){.cred-note-item{flex-direction:column}}
+.cred-note-item li:has(.cred-code){display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:6px}
+.cred-note-item li:has(.cred-code) .cred-code{margin-right:0}
