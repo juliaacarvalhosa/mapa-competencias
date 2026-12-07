@@ -1,0 +1,23 @@
+{% extends "mapa/flow_detail.html" %}
+{% block title %}{{ code }} · {{ item.title }} · Mapa de competências{% endblock %}
+{% block detail_header %}
+<header class="hero">
+  <span class="eyebrow">Competência {{ code }} · {{ axis }}</span>
+  <h1>{{ item.title }}</h1>
+  {% if item.teams %}<p>Equipes: {{ item.teams|join:", " }}</p>{% endif %}
+</header>
+{% endblock %}
+{% block detail_body %}
+    <h2>Capacidades técnicas</h2>
+    <div class="stack">
+      {% for title, description in capabilities %}
+      <article class="competence-card"><h3>{{ title }}</h3>
+        {% if description and description != title %}<p>{{ description }}</p>{% endif %}
+      </article>
+      {% empty %}<p class="muted">Nenhuma capacidade cadastrada.</p>{% endfor %}
+    </div>
+    {% if related %}<h3 class="group-title">Competências correlatas</h3>
+      {% for entry in related %}<a class="compare-card" href="{% url 'flow_competence' entry.codigo %}{% if back_query %}?{{ back_query }}{% endif %}">{{ entry.codigo }} · {{ entry.displayTitle|default:entry.titulo }}</a>{% endfor %}
+    {% endif %}
+    <p><a href="{% url 'flow_catalog' %}?competencia={{ catalog_code|urlencode }}">Consultar contatos, editar ou dar opinião</a></p>
+{% endblock %}

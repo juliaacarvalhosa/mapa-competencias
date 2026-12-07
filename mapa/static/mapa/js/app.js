@@ -53,7 +53,8 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
     E: {label:"Circularidade", desc:"Desdobramento de competências reais já mapeadas em A3, A4, A7, A11 e B3 (tratamento de efluentes, descarte de água produzida, remediação de áreas contaminadas e gestão digital de resíduos)."}
   };
   LETTER_META.F = {label:"Materiais", desc:"Competências relacionadas a materiais."};
-  var AREA_LETTERS = ['A','B','C','D','E','F'];
+  LETTER_META.G = {label:"Sistemas Virtuais de Produção", desc:""};
+  var AREA_LETTERS = Object.keys(DATA.competencias);
   var entryTitles = {material:'Matérias-primas', competence:'Competências técnicas', sector:'Setores de aplicação'};
 
   var TEAM_COLOR = DATA.teamColors || {};
@@ -379,7 +380,7 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
     html += '<div class="home-start"><div><span class="home-start-kicker">Comece por onde fizer mais sentido</span><h3>Tr&ecirc;s portas de entrada para o mesmo mapa</h3></div><span class="home-start-hint">Voc&ecirc; pode mudar de caminho a qualquer momento.</span></div>';
     html += '<div class="home-entry-grid" id="home-entry-grid">';
     html += homeEntryHtml('material', 'Mat&eacute;rias-primas', 'Parta do insumo e descubra rotas de transforma&ccedil;&atilde;o, compet&ecirc;ncias e aplica&ccedil;&otilde;es.', DATA.materialsLeft.length, 'insumos dispon&iacute;veis');
-    html += homeEntryHtml('competence', 'Compet&ecirc;ncias t&eacute;cnicas', 'Veja as capacidades organizadas nos cinco eixos do centro de tecnologia.', AREA_LETTERS.length, 'eixos para explorar');
+    html += homeEntryHtml('competence', 'Compet&ecirc;ncias t&eacute;cnicas', 'Veja as capacidades organizadas nos '+AREA_LETTERS.length+' eixos do centro de tecnologia.', AREA_LETTERS.length, 'eixos para explorar');
     html += homeEntryHtml('sector', 'Setores de aplica&ccedil;&atilde;o', 'Encontre caminhos de P&amp;D conectados a mercados, produtos e desafios reais.', DATA.sectorsRight.length, 'setores mapeados');
     html += '</div><button type="button" class="entry-toggle" aria-controls="home-entry-grid" aria-expanded="false">Ver detalhes das três entradas</button>';
     html += '<div class="home-secondary"><div class="processos-note"><strong>Como navegar:</strong> abra uma entrada, selecione um card e use os links de conex&otilde;es para atravessar o mapa sem perder o contexto.</div>';
@@ -438,9 +439,9 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
     var subKeys = Object.keys(sec.subdivisions);
     var html = '';
     html += '<div class="view-head">';
-    html += '<button class="back-link" data-nav="home">&larr; Voltar aos cinco eixos</button>';
+    html += '<button class="back-link" data-nav="home">&larr; Voltar ao in&iacute;cio</button>';
     html += '<h2>'+letter+'. '+LETTER_META[letter].label+'</h2>';
-    html += '<p>'+LETTER_META[letter].desc+'</p>';
+    if(LETTER_META[letter].desc) html += '<p>'+LETTER_META[letter].desc+'</p>';
     html += '<div class="section-edit-actions"><button class="btn btn-primary" id="btnAddCompetence" type="button">Adicionar nova compet&ecirc;ncia</button></div>';
     html += '</div>';
 
@@ -730,7 +731,7 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
       event.preventDefault();
       var payload = {}; new FormData(form).forEach(function(value,key){ payload[key] = value; });
       var status = form.querySelector('.feedback-status'); status.textContent = 'Salvando...';
-      fetch('/alternativa_ux/feedback/', {method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken':getCookie('csrftoken')}, body:JSON.stringify(payload)})
+      fetch('/mapa/feedback/', {method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken':getCookie('csrftoken')}, body:JSON.stringify(payload)})
         .then(function(response){ return response.json().then(function(body){ if(!response.ok) throw new Error(body.error || 'N&atilde;o foi poss&iacute;vel salvar.'); return body; }); })
         .then(function(body){ FEEDBACK.unshift({item_type:payload.item_type,item_key:payload.item_key,item_title:payload.item_title,name:payload.name,add:payload.add,remove:payload.remove,comments:payload.comments,created_at:body.created_at}); status.textContent='Contribui&ccedil;&atilde;o salva. Obrigado por ajudar a melhorar o mapa.'; panel.querySelector('.feedback-history-list').innerHTML=feedbackListHtml(itemType,itemKey); form.elements.add.value=''; form.elements.remove.value=''; form.elements.comments.value=''; })
         .catch(function(error){ status.textContent=error.message; });
@@ -831,14 +832,11 @@ window.__DATA__ = JSON.parse(document.getElementById('pilot-data').textContent);
       if(editingContact) fields.innerHTML = Object.keys(fieldLabels).map(function(key){
         return '<label data-version-field="'+key+'">'+fieldLabels[key]+' <span data-change-marker hidden>Alterado</span><input name="'+key+'" maxlength="255" type="'+(key === 'email' ? 'email' : (key === 'telefone' || key === 'whatsapp') ? 'tel' : 'text')+'" '+(key === 'nome' ? 'required' : '')+' value="'+value(current[key])+'"></label>';
       }).join('');
-      else if(type === 'competencia') fields.innerHTML = '<label>Eixo do mapa<select name="letter" required><option value="A" '+(value(adding ? 'A' : itemKey[0])==='A'?'selected':'')+'>A &mdash; Tecnologias e Processos</option><option value="B" '+(value(adding ? 'A' : itemKey[0])==='B'?'selected':'')+'>B &mdash; Conserva&ccedil;&atilde;o e Monitoramento</option><option value="C" '+(value(adding ? 'A' : itemKey[0])==='C'?'selected':'')+'>C &mdash; Inova&ccedil;&atilde;o em Sa&uacute;de</option><option value="D" '+(value(adding ? 'A' : itemKey[0])==='D'?'selected':'')+'>D &mdash; Biotecnologia</option><option value="E" '+(value(adding ? 'A' : itemKey[0])==='E'?'selected':'')+'>E &mdash; Circularidade</option></select></label><label>C&oacute;digo<input name="code" maxlength="12" required placeholder="Ex.: C1" value="'+value(adding ? '' : itemKey)+'"></label><label data-version-field="title">T&iacute;tulo <span data-change-marker hidden>Alterado</span><input name="title" maxlength="255" required value="'+value(current.title)+'"></label><label data-version-field="bullets">Compet&ecirc;ncias detalhadas <span data-change-marker hidden>Alterado</span><textarea name="bullets" rows="7" placeholder="Uma por linha">'+value((current.bullets||[]).join('\n'))+'</textarea></label><label data-version-field="teams">Equipes respons&aacute;veis <span data-change-marker hidden>Alterado</span><textarea name="teams" rows="3" placeholder="Uma por linha">'+value((current.teams||[]).join('\n'))+'</textarea></label>';
+      else if(type === 'competencia') fields.innerHTML = '<label>Eixo do mapa<select name="letter" required>' + AREA_LETTERS.map(function(letter){
+        var selected = letter === (adding ? state.letter || 'A' : itemKey[0]);
+        return '<option value="'+letter+'"'+(selected ? ' selected' : '')+'>'+letter+' &mdash; '+escapeHtml(LETTER_META[letter].label)+'</option>';
+      }).join('') + '</select></label><label>C&oacute;digo<input name="code" maxlength="12" required placeholder="Ex.: C1" value="'+value(adding ? '' : itemKey)+'"></label><label data-version-field="title">T&iacute;tulo <span data-change-marker hidden>Alterado</span><input name="title" maxlength="255" required value="'+value(current.title)+'"></label><label data-version-field="bullets">Compet&ecirc;ncias detalhadas <span data-change-marker hidden>Alterado</span><textarea name="bullets" rows="7" placeholder="Uma por linha">'+value((current.bullets||[]).join('\n'))+'</textarea></label><label data-version-field="teams">Equipes respons&aacute;veis <span data-change-marker hidden>Alterado</span><textarea name="teams" rows="3" placeholder="Uma por linha">'+value((current.teams||[]).join('\n'))+'</textarea></label>';
       else fields.innerHTML = '<label data-version-field="nome">Nome <span data-change-marker hidden>Alterado</span><input name="nome" maxlength="255" required value="'+value(current.nome)+'"></label><label data-version-field="explicacao">Explica&ccedil;&atilde;o <span data-change-marker hidden>Alterado</span><textarea name="explicacao" rows="4">'+value(current.explicacao)+'</textarea></label><label data-version-field="produtos">Produtos ou aplica&ccedil;&otilde;es <span data-change-marker hidden>Alterado</span><textarea name="produtos" rows="5" placeholder="Um por linha">'+value((current.produtos||[]).join('\n'))+'</textarea></label>';
-      if(type === 'competencia' && fields.querySelector('select[name="letter"]') && !fields.querySelector('option[value="F"]')){
-        var materialsOption = document.createElement('option');
-        materialsOption.value = 'F';
-        materialsOption.textContent = 'F — Materiais';
-        fields.querySelector('select[name="letter"]').appendChild(materialsOption);
-      }
       updateVersionMarkers(type);
     }
     renderFields(itemType);

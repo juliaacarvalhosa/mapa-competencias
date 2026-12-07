@@ -17,16 +17,18 @@
 <link rel="stylesheet" href="{% static 'mapa/css/fomento.css' %}">
 {% include "mapa/pwa_head.html" %}
 </head>
-<body>
+<body{% if flow_catalog %} class="flow-catalog"{% endif %}>
 <header class="topbar">
   <div class="topbar-inner">
     <button type="button" id="menu-toggle" aria-label="Menu de navegação" aria-expanded="false" aria-controls="main-menu"><span aria-hidden="true">☰</span></button>
-    <a class="brand-logo-link" href="/" aria-label="Voltar à página inicial"><img class="brand-logo" src="{% static 'mapa/img/logo-senai-sesi-transparente.png' %}" alt=""></a>
+    <a class="brand-logo-link" href="{% if flow_catalog %}{% url 'sector_flow' %}{% else %}/{% endif %}" aria-label="Voltar à página inicial"><img class="brand-logo" src="{% static 'mapa/img/logo-senai-sesi-transparente.png' %}" alt=""></a>
     <div class="brand">
+      {% if flow_catalog %}<h1>Mapa de competências</h1>{% else %}
       <h1>Centro de Tecnologia da Firjan SENAI SESI</h1>
       <span class="brand-code">GRT &middot; GPD</span>
       <span class="brand-line">Gerência de Pesquisa Aplicada em Química, Biologia e Saúde</span>
       <span class="brand-line brand-line-institutes">Instituto SENAI de Inovação em Química Verde e Biossintéticos &middot; Centro de Inovação SESI em Saúde Ocupacional</span>
+      {% endif %}
     </div>
     <div class="header-actions">
       <nav class="crumbs" id="crumbs"></nav>
@@ -47,7 +49,7 @@
   <h2 id="qr-title">Mapa de competências</h2>
   <p>Aponte a câmera do celular para o QR Code.</p>
   <img width="296" height="296" src="{% static 'mapa/img/qr-mapa.svg' %}" alt="QR Code para acessar o mapa de competências">
-  <a href="https://mapa-de-competencias.vercel.app/">Abrir o mapa no navegador</a>
+  <a href="{% if flow_catalog %}{% url 'flow_catalog' %}{% else %}https://mapa-de-competencias.vercel.app/{% endif %}">Abrir o mapa no navegador</a>
   <form method="dialog"><button class="btn" autofocus>Fechar</button></form>
 </dialog>
 <div class="workspace">
@@ -57,7 +59,7 @@
 
 <footer class="site-footer">
   <div class="site-footer-content">
-    <a href="/" aria-label="Voltar à página inicial"><img src="{% static 'mapa/img/logo-senai-sesi-transparente.png' %}" alt=""></a>
+    <a href="{% if flow_catalog %}{% url 'sector_flow' %}{% else %}/{% endif %}" aria-label="Voltar à página inicial"><img src="{% static 'mapa/img/logo-senai-sesi-transparente.png' %}" alt=""></a>
     <span>FIRJAN SENAI SESI</span>
   </div>
 </footer>

@@ -14,6 +14,10 @@ services:
   web:
     build: .
     command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./mapa:/app/mapa
+      - ./config:/app/config
+      - ./data:/app/data
     ports: ["127.0.0.1:8000:8000"]
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.local

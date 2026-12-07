@@ -4,31 +4,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explore por setor · Mapa de competências</title>
+  <title>{% block title %}Explore por setor · Mapa de competências{% endblock %}</title>
   <link rel="icon" type="image/jpeg" href="{% static 'mapa/img/icon-firjan.jpeg' %}">
-  <link rel="stylesheet" href="{% static 'mapa/css/sector_flow.css' %}?v=compact-2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'mapa/css/sector_flow.css' %}?v=card-colors-1">
+  <link rel="stylesheet" href="{% static 'mapa/css/credenciamentos.css' %}">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="/" aria-label="Ir para o mapa completo">
-      <img src="{% static 'mapa/img/logo-senai-sesi-transparente.png' %}" alt="">
-      <span>Mapa de competências</span>
+    <a class="brand" href="{% url 'sector_flow' %}" aria-label="Explorar por setor">
+      <img src="{% static 'mapa/img/logo-senai-sesi-transparente.png' %}" alt="Firjan SENAI SESI">
     </a>
     <nav aria-label="Outras formas de explorar">
-      <a href="/alternativa_ux">Buscar no mapa</a>
-      <a href="/">Mapa completo</a>
+      <a href="{% url 'flow_catalog' %}">Mapa de competências</a>
     </nav>
   </header>
   <main class="shell">
-    <div class="hero">
+    {% block flow_content %}<div class="hero">
       <span class="eyebrow">Um caminho mais simples pelo mapa</span>
       <h1>O que você quer desenvolver?</h1>
       <p>Escolha um setor para descobrir matérias-primas e capacidades técnicas relacionadas. Depois, veja o que ele tem em comum com outros setores.</p>
     </div>
-    <div id="flow" aria-live="polite"></div>
+    <div id="flow" data-competence-url="{% url 'flow_competence' '__code__' %}" data-material-url="{% url 'flow_material' 0 %}" aria-live="polite"></div>
+    {% endblock %}
   </main>
-  <footer>As conexões mostram relações já registradas no mapa de competências. <a href="/">Ver o mapa completo</a></footer>
-  {{ flow_data|json_script:"flow-data" }}
-  <script src="{% static 'mapa/js/sector_flow.js' %}?v=compact-2" defer></script>
+  <footer>As conexões mostram relações já registradas no mapa de competências.</footer>
+  {% block scripts %}{{ flow_data|json_script:"flow-data" }}
+  <script src="{% static 'mapa/js/sector_flow.js' %}?v=flow-material-1" defer></script>{% endblock %}
 </body>
 </html>

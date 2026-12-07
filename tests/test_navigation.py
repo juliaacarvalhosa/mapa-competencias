@@ -62,11 +62,8 @@ class PilotNavigationTests(TestCase):
         for response in (first, second):
             self.assertContains(response, '/static/mapa/css/app.css?v=' + response.context['stylesheet_version'])
 
-    def test_alternative_ux_view_is_available(self):
-        response = self.client.get('/alternativa_ux')
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Encontre a competência certa para o seu desafio')
-        self.assertContains(response, 'alternative_ux.js')
+    def test_alternative_ux_is_removed(self):
+        self.assertEqual(self.client.get('/alternativa_ux').status_code, 404)
 
     def test_home_highlights_feedback_action(self):
         response = self.client.get('/')
@@ -74,7 +71,7 @@ class PilotNavigationTests(TestCase):
         self.assertContains(response, '/static/mapa/js/app.js')
 
     def test_feedback_can_be_saved(self):
-        response = self.client.post('/alternativa_ux/feedback/', data={
+        response = self.client.post('/mapa/feedback/', data={
             'item_type': 'competencia',
             'item_key': 'A1',
             'item_title': 'A1 · Pré-tratamento',

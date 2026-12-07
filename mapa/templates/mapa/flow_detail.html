@@ -1,0 +1,18 @@
+{% extends "mapa/sector_flow.html" %}
+{% block flow_content %}
+<a class="back" href="{% url 'sector_flow' %}{% if back_query %}?{{ back_query }}{% endif %}">← Voltar ao fluxo</a>
+{% block detail_header %}{% endblock %}
+<div class="flow-grid">
+  <section class="panel">{% block detail_body %}{% endblock %}</section>
+  <aside class="panel"><h2 class="side-title">Setores de aplicação</h2>
+    {% for sector in sectors %}
+    <details class="competence-card compact-item"><summary>{{ sector.name }} <span class="expand-label">Detalhes</span></summary>
+      <div class="compact-detail">{% if sector.reason %}<p>{{ sector.reason }}</p>{% endif %}
+        <a href="{% url 'sector_flow' %}?setor={{ sector.index }}">Explorar setor</a>
+      </div>
+    </details>
+    {% empty %}<p class="muted">Nenhum setor vinculado.</p>{% endfor %}
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

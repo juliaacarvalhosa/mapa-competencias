@@ -1,9 +1,9 @@
-const cacheName = 'mapa-competencias-v1';
-const pages = ['/', '/alternativa_ux'];
+const cacheName = 'mapa-competencias-v2';
+const pages = ['/'];
 const assets = [
   'app.webmanifest',
-  'css/app.css', 'css/alternative_ux.css', 'css/compact_lists.css',
-  'js/app.js', 'js/alternative_ux.js', 'js/compact_lists.js', 'js/pwa.js',
+  'css/app.css', 'css/compact_lists.css',
+  'js/app.js', 'js/compact_lists.js', 'js/pwa.js',
   'img/icon-firjan.jpeg', 'img/logo-senai-sesi-transparente.png',
   'img/qr-mapa.svg', 'img/textura-header.jpg',
   'img/app-180.png', 'img/app-192.png', 'img/app-512.png'
@@ -30,7 +30,7 @@ self.addEventListener('fetch', event => {
   if (!isPage && !assets.includes(url.pathname)) return;
 
   event.respondWith((async () => {
-    // Both HTML views resolve their query parameters on the client.
+    // The home page resolves its query parameters on the client.
     const key = url.pathname;
     let response;
     try {

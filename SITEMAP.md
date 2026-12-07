@@ -7,8 +7,8 @@ Este documento descreve as rotas HTTP e a navegação funcional identificadas no
 | Caminho | Tipo | Descrição |
 | --- | --- | --- |
 | `/` | Página | Mapa completo de competências, matérias-primas e aplicações. |
-| `/alternativa_ux` | Página | Explorador alternativo com busca, filtros por categoria, detalhes e contatos. |
-| `/alternativa_ux/feedback/` | API (POST) | Registra contribuição/feedback sobre um item do mapa. |
+| `/fluxo/` | Página | Busca e comparação de setores por competências e matérias-primas. |
+| `/mapa/feedback/` | API (POST) | Registra contribuição/feedback sobre um item do mapa. |
 | `/mapa/cards/edit/` | API (POST) | Adiciona, edita ou remove cards e contatos do mapa. |
 | `/sw.js` | Recurso PWA | Service worker da aplicação. |
 | `/health/` | Verificação | Retorna o estado de saúde do serviço. |
@@ -36,19 +36,6 @@ Este documento descreve as rotas HTTP e a navegação funcional identificadas no
 | `/?setor={índice}` | Detalhe do setor pelo índice no catálogo. |
 
 Os índices de matérias-primas e setores dependem dos dados carregados; itens podem ser adicionados ou atualizados pela própria aplicação.
-
-## Explorador alternativo (`/alternativa_ux`)
-
-- **Tudo** — resultados de todas as categorias.
-- **Competências** — filtra competências.
-- **Matérias-primas** — filtra insumos.
-- **Setores** — filtra setores.
-- **Busca** — pesquisa por insumo, competência, setor, produto ou empresa.
-- **Detalhe do item** — painel do item selecionado, com relações e contatos quando disponíveis.
-- **Fale com a gerência** — diretório de contatos.
-- **Dar opinião** — formulário de feedback e contribuições recentes.
-- **Adicionar card** — fluxo de inclusão de item.
-- **Mapa completo** — retorno para `/`.
 
 ## Fontes da estrutura
 

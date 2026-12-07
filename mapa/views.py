@@ -1,10 +1,11 @@
 import json
 import re
+from urllib.parse import urlencode
 from uuid import uuid4
 from hashlib import sha256
 from django.conf import settings
 from django.db import transaction
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.templatetags.static import static
 from django.utils import timezone
@@ -97,11 +98,6 @@ def load_pilot_data():
     return data
 
 
-def alternative_ux(request):
-    data = load_pilot_data()
-    return render(request, 'mapa/alternative_ux.html', {'pilot_data': data, 'feedback_items': feedback_payload()})
-
-
 def sector_flow_data(data):
     """Create one canonical sector–material–competence graph for the guided flow."""
     sectors = [item['nome'] for item in data.get('sectorsRight', [])]
@@ -112,7 +108,11 @@ def sector_flow_data(data):
     competences = {}
     for letter, axis in data.get('competencias', {}).items():
         for code, item in axis.get('subdivisions', {}).items():
-            competences[code] = {'code': code, 'title': item.get('title', ''), 'axis': letter}
+            credentials = data.get('credenciamentos', {}).get('subdivisoes', {}).get(code, {})
+            competences[code] = {
+                'code': code, 'title': item.get('title', ''), 'axis': letter,
+                'embrapii': bool(credentials.get('embrapii')), 'anp': bool(credentials.get('anp')),
+            }
 
     sector_items = []
     for name in sectors:
@@ -256,7 +256,7 @@ def edit_card(request):
             code = str(fields.get('code') or key).strip().upper()
             if action == 'add':
                 if code[:1] not in data.get('competencias', {}):
-                    raise ValueError('O c&oacute;digo deve come&ccedil;ar com uma letra de eixo v&aacute;lida (A, B, C, D, E ou F).')
+                    raise ValueError('O código deve começar com a letra de um eixo cadastrado.')
                 if letter != code[:1]:
                     raise ValueError('O c&oacute;digo e o eixo selecionado n&atilde;o combinam.')
             subdivisions = data.setdefault('competencias', {}).setdefault(letter, {}).setdefault('subdivisions', {})
@@ -353,7 +353,7 @@ def edit_card(request):
     return JsonResponse({'ok': True, 'name': editor})
 
 
-def home(request):
+def catalog_data(*, preserve_flow_codes=False):
     data = load_pilot_data()
     with (settings.BASE_DIR / 'data' / 'competence_summaries.json').open(encoding='utf-8') as source:
         data['competenceSummaries'] = json.load(source)
@@ -395,11 +395,12 @@ def home(request):
     })
     b1 = data['competencias']['B']['subdivisions']['B1']
     b5 = data['competencias']['B']['subdivisions'].get('B5')
-    if b5:
+    if b5 and not preserve_flow_codes:
         b1['bullets'] = list(dict.fromkeys(b1['bullets'] + b5['bullets']))
         del data['competencias']['B']['subdivisions']['B5']
-    b6 = data['competencias']['B']['subdivisions'].pop('B6', None)
-    if b6:
+    b6 = data['competencias']['B']['subdivisions'].get('B6')
+    if b6 and not preserve_flow_codes:
+        del data['competencias']['B']['subdivisions']['B6']
         data['competencias']['B']['subdivisions']['B5'] = b6
     data['relatedCompetences'] = {
         'B3': [
@@ -449,9 +450,70 @@ def home(request):
         entries = data['subToSectors'].setdefault(code, [])
         if not any(entry['setor'] == oil_gas['nome'] for entry in entries):
             entries.append({'setor': oil_gas['nome'], 'racional': rationale, 'aderencia': 'media'})
+    return data
+
+
+def flow_back_query(request, graph):
+    back_params = {}
+    for key in ('setor', 'comparar'):
+        value = request.GET.get(key, '')
+        if value.isascii() and value.isdecimal() and len(value) <= 8 and int(value) < len(graph['sectors']):
+            back_params[key] = int(value)
+    return urlencode(back_params)
+
+
+def flow_material(request, index):
+    data = load_pilot_data()
+    if index >= len(data['materialsLeft']):
+        raise Http404
+    item = data['materialsLeft'][index]
+    name = item['nome']
+    graph = sector_flow_data(data)
+    sectors = [
+        {'index': position, 'name': sector['name'], 'reason': sector['materialReasons'][name]}
+        for position, sector in enumerate(graph['sectors']) if name in sector['materials']
+    ]
+    layers = data.get('rdLayers', {}).get('materiais', {}).get(name, {})
+    navigation = data.get('rdNav', {}).get('materiais', {}).get(name, {})
+    paths = [
+        (label, layers.get(key), navigation.get(key, []))
+        for key, label in [('novo', 'Novos produtos'), ('modificacao', 'Modificação'), ('reciclagem', 'Reciclagem')]
+        if layers.get(key) or navigation.get(key)
+    ]
+    return render(request, 'mapa/flow_material.html', {
+        'item': item, 'index': index, 'sectors': sectors, 'paths': paths,
+        'back_query': flow_back_query(request, graph),
+    })
+
+
+def flow_competence(request, code):
+    data = catalog_data(preserve_flow_codes=True)
+    axis = data['competencias'].get(code[:1], {})
+    item = axis.get('subdivisions', {}).get(code)
+    if item is None:
+        raise Http404
+    graph = sector_flow_data(data)
+    sectors = [
+        {'index': index, 'name': sector['name'], 'reason': sector['reasons'][code]}
+        for index, sector in enumerate(graph['sectors']) if code in sector['codes']
+    ]
+    return render(request, 'mapa/flow_competence.html', {
+        'code': code, 'catalog_code': {'B5': 'B1', 'B6': 'B5'}.get(code, code), 'item': item, 'axis': axis.get('title'), 'sectors': sectors,
+        'related': data.get('relatedCompetences', {}).get(code, []),
+        'capabilities': [
+            (bullet, (item.get('bulletDescriptions') or {}).get(str(index)) or data['competenceSummaries'].get(bullet))
+            for index, bullet in enumerate(item.get('bullets', []))
+        ],
+        'back_query': flow_back_query(request, graph),
+    })
+
+
+def home(request, flow_catalog=False):
+    data = catalog_data()
     stylesheet = settings.BASE_DIR / 'mapa' / 'static' / 'mapa' / 'css' / 'app.css'
     stylesheet_version = sha256(stylesheet.read_bytes()).hexdigest()[:12]
     return render(request, 'mapa/home.html', {
+        'flow_catalog': flow_catalog,
         'pilot_data': data,
         'feedback_items': feedback_payload(),
         'stylesheet_version': stylesheet_version,

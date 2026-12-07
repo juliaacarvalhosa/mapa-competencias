@@ -1,0 +1,33 @@
+{% extends "mapa/flow_detail.html" %}
+{% block title %}{{ item.nome }} · Matéria-prima · Mapa de competências{% endblock %}
+{% block detail_header %}
+<header class="hero">
+  <span class="eyebrow">Matéria-prima</span>
+  <h1>{{ item.nome }}</h1>
+  {% if item.explicacao %}<p>{{ item.explicacao }}</p>{% endif %}
+</header>
+{% endblock %}
+{% block detail_body %}
+<h2>Produtos</h2>
+<div class="stack">
+  {% for product in item.produtos %}<article class="material-card"><h3>{{ product }}</h3></article>
+  {% empty %}<p class="muted">Nenhum produto cadastrado.</p>{% endfor %}
+</div>
+{% if paths %}
+<h2 class="group-title">Caminhos de pesquisa e desenvolvimento</h2>
+<div class="stack">
+  {% for label, description, relations in paths %}
+  <details class="material-card compact-item">
+    <summary>{{ label }} <span class="expand-label">Detalhes</span></summary>
+    <div class="compact-detail">
+      {% if description %}<p>{{ description }}</p>{% endif %}
+      {% if relations %}<ul>{% for relation in relations %}
+        <li><a href="{% url 'flow_competence' relation.codigo %}{% if back_query %}?{{ back_query }}{% endif %}">{{ relation.codigo }} · {{ relation.titulo }}</a></li>
+      {% endfor %}</ul>{% endif %}
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{% endif %}
+<p><a href="{% url 'flow_catalog' %}?materia={{ index }}">Consultar dados de mercado, editar ou dar opinião</a></p>
+{% endblock %}

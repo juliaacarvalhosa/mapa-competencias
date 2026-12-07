@@ -17,6 +17,8 @@ function render(search) {
     if (!nodes.has(key)) nodes.set(key, {
       innerHTML: '', hidden: true, textContent: '', events: {},
       classList: {add() {}, remove() {}},
+      removeAttribute(name) { delete this[name]; },
+      setAttribute(name, value) { this[name] = value; },
       addEventListener(type, fn) { this.events[type] = fn; },
       querySelector(selector) { return element(key + selector); },
       querySelectorAll() { return []; },

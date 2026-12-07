@@ -1,6 +1,6 @@
 # Fluxo do Mapa de Competências
 
-Este diagrama resume a navegação do mapa principal e do explorador alternativo, além dos fluxos de edição e envio de opinião.
+Este diagrama resume a navegação do mapa principal e da exploração por setor, além dos fluxos de edição e envio de opinião.
 
 ## Visão geral
 
@@ -8,7 +8,7 @@ Este diagrama resume a navegação do mapa principal e do explorador alternativo
 flowchart TD
     A[Pessoa acessa o mapa] --> B{Escolhe a experiência}
     B -->|Mapa principal| C[Início: visão geral e categorias]
-    B -->|Explorador alternativo| X[Visão geral com busca e filtros]
+    B -->|Explorar por setor| X[Busca setores e compara conexões]
 
     C --> D{Categoria}
     D -->|Competências| E[Seleciona eixo]
@@ -30,15 +30,6 @@ flowchart TD
     O -->|Matéria-prima relacionada| L
     H -->|Editar / opinião| I
 
-    X --> P{Explora}
-    P -->|Escolhe categoria| Q[Filtra competências, matérias-primas ou setores]
-    P -->|Busca texto| R[Resultados correspondentes]
-    Q --> S[Seleciona card]
-    R --> S
-    S -->|Abrir no mapa| T[Detalhe na experiência principal]
-    S -->|Editar| I
-    S -->|Dar opinião| J
-
     I --> U{Validação e envio}
     U -->|Senha, nome ou campos inválidos| I
     U -->|Válido| V[Salva alteração e histórico do card]
@@ -54,7 +45,7 @@ flowchart TD
 
 1. A página inicial carrega os dados do mapa e oferece acesso a competências, matérias-primas e setores.
 2. A pessoa navega pelos catálogos, abre um item e segue as relações disponíveis para outras competências, setores ou matérias-primas.
-3. No explorador alternativo, também é possível buscar texto ou filtrar por categoria e eixo; os cards direcionam aos detalhes do mapa principal.
+3. Em `/fluxo/`, a pessoa busca um setor e compara suas conexões com as de outro setor.
 4. A edição de cards pede identificação, palavra de segurança e os campos do item. Quando salva, a aplicação registra a alteração e seu histórico.
 5. A opinião sobre um item é validada e registrada como feedback.
 
@@ -62,5 +53,5 @@ flowchart TD
 
 - Rotas e entradas: `config/urls.py` e `SITEMAP.md`.
 - Navegação e detalhes do mapa: `mapa/static/mapa/js/app.js`.
-- Busca, filtros e cards alternativos: `mapa/static/mapa/js/alternative_ux.js`.
+- Busca e comparação de setores: `mapa/static/mapa/js/sector_flow.js`.
 - Carregamento dos dados, edição e feedback: `mapa/views.py`.

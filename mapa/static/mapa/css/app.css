@@ -916,3 +916,22 @@ button.inline-contact:hover, button.inline-contact:focus-visible {
   .feedback-callout .feedback-toggle[aria-expanded="false"] ~ .feedback-callout-actions { display: none; }
   .feedback-callout-actions button { min-height: 44px; }
 }
+
+.flow-catalog { --sans: "Inter", system-ui, sans-serif; --serif: var(--sans); }
+.flow-catalog .workspace { max-width: 1160px; }
+.flow-catalog .workspace .app { padding: clamp(1.25rem, 3vw, 2.5rem); }
+.flow-catalog .view-head h2 { color: var(--firjan-blue); }
+.flow-catalog :is(.home-applications, .home-entry, .application-card, .sub-card, .letter-card, .conn-card) {
+  background: white;
+  border: 1px solid var(--firjan-line);
+  border-radius: 12px;
+}
+.flow-catalog .home-applications { padding: clamp(1.1rem, 2.5vw, 1.8rem); border-radius: 18px; }
+.flow-catalog :is(.home-entry, .application-card, .sub-card, .letter-card, .conn-card) {
+  border-left: 4px solid var(--firjan-orange);
+  color: var(--firjan-blue-deep);
+}
+.flow-catalog :is(.home-entry, .application-card, .sub-card, .letter-card, .conn-card):hover {
+  background: var(--firjan-blue-soft);
+  border-color: var(--firjan-orange);
+}
